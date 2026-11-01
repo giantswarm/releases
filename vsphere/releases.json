@@ -83,6 +83,13 @@
       "releaseTimestamp": "2026-11-27T13:19:42Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v36.3.0/README.md",
       "isStable": true
+    },
+    {
+      "version": "37.0.0",
+      "isDeprecated": false,
+      "releaseTimestamp": "2026-11-24T16:25:44Z",
+      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v37.0.0/README.md",
+      "isStable": true
     }
   ],
   "sourceUrl": "https://github.com/giantswarm/releases",

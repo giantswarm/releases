@@ -23,7 +23,7 @@
     },
     {
       "version": "35.1.1",
-      "isDeprecated": true,
+      "isDeprecated": false,
       "releaseTimestamp": "2026-09-24T12:07:59Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/azure/v35.1.1/README.md",
       "isStable": true
@@ -110,6 +110,13 @@
       "isDeprecated": false,
       "releaseTimestamp": "2026-11-27T13:19:37Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/azure/v36.3.0/README.md",
+      "isStable": true
+    },
+    {
+      "version": "37.0.0",
+      "isDeprecated": false,
+      "releaseTimestamp": "2026-11-24T16:24:57Z",
+      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/azure/v37.0.0/README.md",
       "isStable": true
     }
   ],
