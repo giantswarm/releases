@@ -126,8 +126,8 @@ spec:
   - name: flatcar
     version: 4757.2.4
   - name: kubernetes
-    version: 1.36.7
+    version: 1.36.6
   - name: os-tooling
     version: 1.39.0
-  date: "2026-11-27T13:19:41Z"
+  date: "2026-11-28T16:20:57Z"
   state: active

@@ -7,7 +7,6 @@
 - cluster-eks from v4.0.0 to v4.2.1
 - cluster from v9.4.0 to v9.6.0
 - Flatcar from v4757.2.2 to [v4757.2.4](https://www.flatcar.org/releases/#release-4757.2.4)
-- Kubernetes from v1.36.6 to [v1.36.7](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.36.md#v1.36.7)
 - os-tooling from v1.36.0 to v1.39.0
 
 ### cluster-eks [v4.0.0...v4.2.1](https://github.com/giantswarm/cluster-eks/compare/v4.0.0...v4.2.1)
