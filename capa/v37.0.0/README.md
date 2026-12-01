@@ -5,11 +5,42 @@
 ### Components
 
 - Kubernetes from v1.36.7 to [v1.37.3](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.3)
+- os-tooling from v1.39.0 to v1.40.0
 
 ### Apps
 
+- aws-ebs-csi-driver from v4.3.3 to v4.4.0
+- cert-exporter from v2.14.0 to v2.14.2
 - cloud-provider-aws from v2.2.0 to v2.3.0
 - cluster-autoscaler from v2.1.2 to v2.2.0
+- etcd-k8s-res-count-exporter from v1.10.14 to v1.10.15
+- k8s-audit-metrics from v0.10.14 to v0.10.15
+- k8s-dns-node-cache from v2.11.3 to v2.12.0
+- metrics-server from v2.8.0 to v2.8.1
+- net-exporter from v1.25.1 to v1.26.1
+- node-exporter from v1.21.1 to v1.21.2
+- observability-bundle from v3.8.1 to v3.9.0
+
+### aws-ebs-csi-driver [v4.3.3...v4.4.0](https://github.com/giantswarm/aws-ebs-csi-driver-app/compare/v4.3.3...v4.4.0)
+
+#### Added
+
+- Add `cluster.x-k8s.io/cluster-name` label to the HelmReleases.
+
+#### Changed
+
+- Update upstream `aws-ebs-csi-driver` chart to v2.68.1.
+
+### cert-exporter [v2.14.0...v2.14.2](https://github.com/giantswarm/cert-exporter/compare/v2.14.0...v2.14.2)
+
+#### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the exception also applies to the CEL (ValidatingPolicy) versions of the policies. The CEL one is always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy one.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
+
+#### Fixed
+
+- Only render the `policies.kyverno.io/v1` PolicyException when the cluster serves that API, so the chart installs on clusters without the CEL PolicyException CRD.
 
 ### cloud-provider-aws [v2.2.0...v2.3.0](https://github.com/giantswarm/aws-cloud-controller-manager-app/compare/v2.2.0...v2.3.0)
 
@@ -23,3 +54,95 @@
 #### Changed
 
 - Chart: Update to upstream v1.37.0.
+
+### etcd-k8s-res-count-exporter [v1.10.14...v1.10.15](https://github.com/giantswarm/etcd-kubernetes-resources-count-exporter/compare/v1.10.14...v1.10.15)
+
+#### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to each `kyverno.io/v2` one, so the exceptions also apply to the CEL (ValidatingPolicy) versions of the policies. The CEL ones are always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy ones.
+- Label the `kyverno.io/v2` PolicyExceptions with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark them as migrated to CEL.
+
+#### Changed
+
+- Go: Update dependencies.
+- `kyvernoPolicyExceptions.enabled: false` now also turns off the `<release>-exceptions` PolicyException.
+
+#### Fixed
+
+- Fix ARM64 images.
+- The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
+
+### k8s-audit-metrics [v0.10.14...v0.10.15](https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.14...v0.10.15)
+
+#### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the exception also applies to the CEL (ValidatingPolicy) versions of the policies. The CEL one is always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy one.
+- Add the `kyvernoPolicyExceptions.enabled` value (default `true`) to turn off both PolicyExceptions.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
+
+#### Changed
+
+- Remove `require-ro-rootfs` from the CEL PolicyException.
+
+#### Fixed
+
+- Set `readOnlyRootFilesystem` on the container instead of the pod, where it is not a valid field. The root filesystem is now read-only, as `securityContext.readOnlyRootFilesystem: true` intended.
+
+### k8s-dns-node-cache [v2.11.3...v2.12.0](https://github.com/giantswarm/k8s-dns-node-cache-app/compare/v2.11.3...v2.12.0)
+
+#### Added
+
+- `ciliumLocalRedirectPolicy.enabled` controls the CiliumLocalRedirectPolicy. When unset, it follows `ciliumNetworkPolicy.enabled` as before.
+
+#### Changed
+
+- `ciliumNetworkPolicy.enabled` now switches between a least-privilege CiliumNetworkPolicy and a narrowed NetworkPolicy, replacing the NetworkPolicy that allowed all egress. Rules are overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`.
+
+### metrics-server [v2.8.0...v2.8.1](https://github.com/giantswarm/metrics-server-app/compare/v2.8.0...v2.8.1)
+
+#### Added
+
+- Add a PolicyException for the Kyverno CEL policies.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
+
+#### Changed
+
+- Move the PolicyExceptions to `kube-system`.
+- Updated test pipeline components
+- Update architect to v10.18.0 (giantswarm/metrics-server-app#374)
+
+#### Fixed
+
+- Fix ABS config to not override AppVersion in Chart.yaml
+- Trim trailing separators from the `helm.sh/chart` label so long generated chart versions truncated to 63 characters remain valid Kubernetes label values.
+
+### net-exporter [v1.25.1...v1.26.1](https://github.com/giantswarm/net-exporter/compare/v1.25.1...v1.26.1)
+
+#### Changed
+
+- Move the CiliumNetworkPolicy rule overrides from `networkPolicy.cilium` to `ciliumNetworkPolicy`.
+- Narrow the CiliumNetworkPolicy to least privilege and make its rules overridable from values.
+- Get the pod IP from the Downward API instead of a UDP dial to `8.8.8.8`.
+
+#### Removed
+
+- Remove the unused `controlPlaneSubnets` value.
+
+### node-exporter [v1.21.1...v1.21.2](https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...v1.21.2)
+
+#### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the exception also applies to the CEL (ValidatingPolicy) versions of the policies. The CEL one is always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy one.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
+
+### observability-bundle [v3.8.1...v3.9.0](https://github.com/giantswarm/observability-bundle/compare/v3.8.1...v3.9.0)
+
+#### Added
+
+- KSM custom resource state: Add `info` metric for Cilium `CiliumClusterwideNetworkPolicy`, one series per policy with its `name` as label.
+
+#### Changed
+
+- Update architect to v10.18.0 (giantswarm/observability-bundle#523)
+- Update `prometheus-operator-crd` to 25.0.0 (Prometheus Operator CRDs v0.95.2).
+- Update `kube-prometheus-stack` to 25.0.0 (chart 93.5.0, Prometheus Operator v0.95.2).

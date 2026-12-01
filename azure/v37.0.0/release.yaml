@@ -30,7 +30,7 @@ spec:
     - azure-cloud-node-manager
     - cilium
   - name: cert-exporter
-    version: 2.14.0
+    version: 2.14.2
     dependsOn:
     - cilium
     - kyverno-crds
@@ -68,7 +68,7 @@ spec:
     dependsOn:
     - kyverno-crds
   - name: etcd-k8s-res-count-exporter
-    version: 1.10.14
+    version: 1.10.15
     dependsOn:
     - cilium
     - kyverno-crds
@@ -81,26 +81,26 @@ spec:
     - prometheus-operator-crd
     - vertical-pod-autoscaler-crd
   - name: k8s-audit-metrics
-    version: 0.10.14
+    version: 0.10.15
     dependsOn:
     - cilium
     - kyverno-crds
     - prometheus-operator-crd
     - vertical-pod-autoscaler-crd
   - name: k8s-dns-node-cache
-    version: 2.11.3
+    version: 2.12.0
     dependsOn:
     - cilium
     - kyverno-crds
     - prometheus-operator-crd
   - name: metrics-server
-    version: 2.8.0
+    version: 2.8.1
     dependsOn:
     - cilium
     - kyverno-crds
     - vertical-pod-autoscaler-crd
   - name: net-exporter
-    version: 1.25.1
+    version: 1.26.1
     dependsOn:
     - cilium
     - prometheus-operator-crd
@@ -110,13 +110,13 @@ spec:
     dependsOn:
     - cilium
   - name: node-exporter
-    version: 1.21.1
+    version: 1.21.2
     dependsOn:
     - kyverno-crds
     - prometheus-operator-crd
     - vertical-pod-autoscaler-crd
   - name: observability-bundle
-    version: 3.8.1
+    version: 3.9.0
   - name: observability-policies
     version: 0.0.4
     dependsOn:
@@ -156,6 +156,6 @@ spec:
   - name: kubernetes
     version: 1.37.3
   - name: os-tooling
-    version: 1.39.0
-  date: "2026-12-01T10:09:38Z"
+    version: 1.40.0
+  date: "2026-12-01T10:14:14Z"
   state: active

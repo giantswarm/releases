@@ -5,7 +5,7 @@ metadata:                                                          metadata:
 spec:                                                              spec:
   apps:                                                              apps:
   - name: cert-exporter                                              - name: cert-exporter
-    version: 2.14.0                                                    version: 2.14.0
+    version: 2.14.0                                             |      version: 2.14.2
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
     - kyverno-crds                                                     - kyverno-crds
@@ -45,14 +45,14 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - kyverno-crds                                                     - kyverno-crds
   - name: etcd-k8s-res-count-exporter                                - name: etcd-k8s-res-count-exporter
-    version: 1.10.14                                                   version: 1.10.14
+    version: 1.10.14                                            |      version: 1.10.15
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
     - kyverno-crds                                                     - kyverno-crds
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: k8s-dns-node-cache                                         - name: k8s-dns-node-cache
-    version: 2.11.3                                                    version: 2.11.3
+    version: 2.11.3                                             |      version: 2.12.0
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
     - kyverno-crds                                                     - kyverno-crds
@@ -69,13 +69,13 @@ spec:                                                              spec:
     - cilium                                                           - cilium
     - cloud-provider-vsphere                                           - cloud-provider-vsphere
   - name: metrics-server                                             - name: metrics-server
-    version: 2.8.0                                                     version: 2.8.0
+    version: 2.8.0                                              |      version: 2.8.1
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
     - kyverno-crds                                                     - kyverno-crds
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: net-exporter                                               - name: net-exporter
-    version: 1.25.1                                                    version: 1.25.1
+    version: 1.25.1                                             |      version: 1.26.1
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
     - prometheus-operator-crd                                          - prometheus-operator-crd
@@ -85,13 +85,13 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: node-exporter                                              - name: node-exporter
-    version: 1.21.1                                                    version: 1.21.1
+    version: 1.21.1                                             |      version: 1.21.2
     dependsOn:                                                         dependsOn:
     - kyverno-crds                                                     - kyverno-crds
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: observability-bundle                                       - name: observability-bundle
-    version: 3.8.1                                                     version: 3.8.1
+    version: 3.8.1                                              |      version: 3.9.0
   - name: observability-policies                                     - name: observability-policies
     version: 0.0.4                                                     version: 0.0.4
     dependsOn:                                                         dependsOn:
@@ -136,6 +136,6 @@ spec:                                                              spec:
   - name: kubernetes                                                 - name: kubernetes
     version: 1.36.7                                             |      version: 1.37.3
   - name: os-tooling                                                 - name: os-tooling
-    version: 1.39.0                                                    version: 1.39.0
-  date: "2026-11-27T13:19:42Z"                                  |    date: "2026-12-01T10:09:40Z"
+    version: 1.39.0                                             |      version: 1.40.0
+  date: "2026-11-27T13:19:42Z"                                  |    date: "2026-12-01T10:15:32Z"
   state: active                                                      state: active

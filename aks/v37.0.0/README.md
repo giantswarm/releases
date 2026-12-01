@@ -6,3 +6,71 @@
 
 - Kubernetes from v1.36.5 to [v1.37.1](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.1)
 
+### Apps
+
+- cert-exporter from v2.14.0 to v2.14.2
+- cilium from v1.8.1 to v1.9.0
+- k8s-dns-node-cache from v2.11.3 to v2.12.0
+- net-exporter from v1.25.1 to v1.26.1
+- node-exporter from v1.21.1 to v1.21.2
+- observability-bundle from v3.8.1 to v3.9.0
+
+### cert-exporter [v2.14.0...v2.14.2](https://github.com/giantswarm/cert-exporter/compare/v2.14.0...v2.14.2)
+
+#### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the exception also applies to the CEL (ValidatingPolicy) versions of the policies. The CEL one is always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy one.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
+
+#### Fixed
+
+- Only render the `policies.kyverno.io/v1` PolicyException when the cluster serves that API, so the chart installs on clusters without the CEL PolicyException CRD.
+
+### cilium [v1.8.1...v1.9.0](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.0)
+
+#### Changed
+
+- Narrow the Hubble Relay, Hubble UI and certificate generation network policies to the flows each component needs.
+- The sync normalizes whitespace, final newlines and script modes in the patched chart, so it passes the generic pre-commit hooks.
+- E2E tests only: bump `helm.sh/helm/v3` to `v3.22.1` and `golang.org/x/crypto` to `v0.59.0`. Helm `v3.22.1` uses `ProtonMail/go-crypto`, so the test module no longer imports `golang.org/x/crypto/openpgp` ([GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932)).
+
+### k8s-dns-node-cache [v2.11.3...v2.12.0](https://github.com/giantswarm/k8s-dns-node-cache-app/compare/v2.11.3...v2.12.0)
+
+#### Added
+
+- `ciliumLocalRedirectPolicy.enabled` controls the CiliumLocalRedirectPolicy. When unset, it follows `ciliumNetworkPolicy.enabled` as before.
+
+#### Changed
+
+- `ciliumNetworkPolicy.enabled` now switches between a least-privilege CiliumNetworkPolicy and a narrowed NetworkPolicy, replacing the NetworkPolicy that allowed all egress. Rules are overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`.
+
+### net-exporter [v1.25.1...v1.26.1](https://github.com/giantswarm/net-exporter/compare/v1.25.1...v1.26.1)
+
+#### Changed
+
+- Move the CiliumNetworkPolicy rule overrides from `networkPolicy.cilium` to `ciliumNetworkPolicy`.
+- Narrow the CiliumNetworkPolicy to least privilege and make its rules overridable from values.
+- Get the pod IP from the Downward API instead of a UDP dial to `8.8.8.8`.
+
+#### Removed
+
+- Remove the unused `controlPlaneSubnets` value.
+
+### node-exporter [v1.21.1...v1.21.2](https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...v1.21.2)
+
+#### Added
+
+- Add a `policies.kyverno.io/v1` PolicyException next to the `kyverno.io/v2` one, so the exception also applies to the CEL (ValidatingPolicy) versions of the policies. The CEL one is always rendered; set `kyvernoPolicyExceptions.legacy.enabled: false` to stop rendering the legacy one.
+- Label the `kyverno.io/v2` PolicyException with `policy.giantswarm.io/migrated-to-cel: "true"`, to mark it as migrated to CEL.
+
+### observability-bundle [v3.8.1...v3.9.0](https://github.com/giantswarm/observability-bundle/compare/v3.8.1...v3.9.0)
+
+#### Added
+
+- KSM custom resource state: Add `info` metric for Cilium `CiliumClusterwideNetworkPolicy`, one series per policy with its `name` as label.
+
+#### Changed
+
+- Update architect to v10.18.0 (giantswarm/observability-bundle#523)
+- Update `prometheus-operator-crd` to 25.0.0 (Prometheus Operator CRDs v0.95.2).
+- Update `kube-prometheus-stack` to 25.0.0 (chart 93.5.0, Prometheus Operator v0.95.2).
