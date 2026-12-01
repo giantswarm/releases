@@ -101,4 +101,4 @@ spec:
   - name: kubernetes
     version: 1.36.4
   date: "2026-11-24T15:57:59Z"
-  state: active
+  state: deprecated
