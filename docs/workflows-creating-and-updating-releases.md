@@ -284,6 +284,7 @@ Options:
 **Behavior**:
 - **With specific versions**: Uses `--update-existing --regenerate-readme` (targeted update)
 - **Without versions**: Uses `--bumpall` (updates everything to latest)
+- **Respects pins**: devctl applies the provider's `requests.yaml`, so versions set with `/pin-version` and other constraints for the release hold. When several entries match, the first one wins.
 - **Preserves descriptions**: Backs up and restores README descriptions
 
 ##### `/update-readme`
