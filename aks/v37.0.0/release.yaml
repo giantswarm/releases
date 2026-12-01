@@ -100,5 +100,5 @@ spec:
     version: 0.13.0
   - name: kubernetes
     version: 1.37.1
-  date: "2026-11-24T16:25:17Z"
+  date: "2026-12-01T10:09:39Z"
   state: active

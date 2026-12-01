@@ -5,7 +5,7 @@ metadata:
 spec:
   apps:
   - name: aws-ebs-csi-driver
-    version: 4.3.2
+    version: 4.3.3
   - name: aws-ebs-csi-driver-servicemonitors
     version: 0.1.2
     dependsOn:
@@ -177,5 +177,5 @@ spec:
     version: 1.37.3
   - name: os-tooling
     version: 1.39.0
-  date: "2026-11-27T14:06:13Z"
+  date: "2026-12-01T10:09:37Z"
   state: active
