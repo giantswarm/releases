@@ -58,7 +58,7 @@
     },
     {
       "version": "35.2.1",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-10-11T17:01:35Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/capa/v35.2.1/README.md",
       "isStable": true
