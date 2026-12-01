@@ -27,7 +27,7 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - prometheus-operator-crd                                          - prometheus-operator-crd
   - name: cilium                                                     - name: cilium
-    version: 1.8.1                                                     version: 1.8.1
+    version: 1.8.1                                              |      version: 1.9.0
   - name: cilium-servicemonitors                                     - name: cilium-servicemonitors
     version: 0.2.0                                                     version: 0.2.0
     dependsOn:                                                         dependsOn:
@@ -42,7 +42,7 @@ spec:                                                              spec:
   - name: cluster-autoscaler-crossplane-resources                    - name: cluster-autoscaler-crossplane-resources
     version: 1.0.0                                                     version: 1.0.0
   - name: coredns                                                    - name: coredns
-    version: 1.35.0                                                    version: 1.35.0
+    version: 1.35.0                                             |      version: 1.36.0
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: coredns-extensions                                         - name: coredns-extensions
@@ -129,5 +129,5 @@ spec:                                                              spec:
     version: 1.36.6                                             |      version: 1.37.3
   - name: os-tooling                                                 - name: os-tooling
     version: 1.39.0                                             |      version: 1.40.0
-  date: "2026-11-28T16:20:57Z"                                  |    date: "2026-12-01T10:15:12Z"
+  date: "2026-11-28T16:20:57Z"                                  |    date: "2026-12-01T18:56:08Z"
   state: active                                                      state: active

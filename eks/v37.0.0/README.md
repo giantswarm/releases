@@ -11,7 +11,9 @@
 
 - aws-ebs-csi-driver from v4.3.3 to v4.4.0
 - cert-exporter from v2.14.0 to v2.14.2
+- cilium from v1.8.1 to v1.9.0
 - cluster-autoscaler from v2.1.2 to v2.2.0
+- coredns from v1.35.0 to v1.36.0
 - k8s-dns-node-cache from v2.11.3 to v2.12.0
 - metrics-server from v2.8.0 to v2.8.1
 - net-exporter from v1.25.1 to v1.26.1
@@ -39,11 +41,33 @@
 
 - Only render the `policies.kyverno.io/v1` PolicyException when the cluster serves that API, so the chart installs on clusters without the CEL PolicyException CRD.
 
+### cilium [v1.8.1...v1.9.0](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.0)
+
+#### Changed
+
+- Narrow the Hubble Relay, Hubble UI and certificate generation network policies to the flows each component needs.
+- The sync normalizes whitespace, final newlines and script modes in the patched chart, so it passes the generic pre-commit hooks.
+- E2E tests only: bump `helm.sh/helm/v3` to `v3.22.1` and `golang.org/x/crypto` to `v0.59.0`. Helm `v3.22.1` uses `ProtonMail/go-crypto`, so the test module no longer imports `golang.org/x/crypto/openpgp` ([GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932)).
+
 ### cluster-autoscaler [v2.1.2...v2.2.0](https://github.com/giantswarm/cluster-autoscaler-app/compare/v2.1.2...v2.2.0)
 
 #### Changed
 
 - Chart: Update to upstream v1.37.0.
+
+### coredns [v1.35.0...v1.36.0](https://github.com/giantswarm/coredns-app/compare/v1.35.0...v1.36.0)
+
+#### Added
+
+- Add `controlPlane.updateStrategy` and `workers.updateStrategy`, which hold the update strategy defaults per Deployment. The shared `updateStrategy` is kept for backward compatibility and takes precedence where set.
+
+#### Changed
+
+- Prepare for generated CI, which publishes only to `default-catalog` and drops `giantswarm-catalog`: move the ATS kind config to `.ats/kind-config.yaml` and make the values schema strict.
+- Replace the allow-all egress NetworkPolicy with a least-privilege CiliumNetworkPolicy, with rules overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`. A narrowed NetworkPolicy is rendered when `ciliumNetworkPolicy.enabled` is false.
+- Set the default `maxUnavailable` to `0` for the control plane, so a rollout starts a new CoreDNS pod and waits for it to be ready before it removes the old one. This keeps the single-replica `coredns-controlplane` Deployment available during upgrades, and needs room for one extra pod. The workers use `25%` for both `maxUnavailable` and `maxSurge`.
+- Set `maxSurge` explicitly and fall back to `maxUnavailable: 1` when both are `0`, which Kubernetes rejects.
+- Restrict `updateStrategy.type` to the Deployment types `RollingUpdate` and `Recreate`, and drop `rollingUpdate` with `Recreate`.
 
 ### k8s-dns-node-cache [v2.11.3...v2.12.0](https://github.com/giantswarm/k8s-dns-node-cache-app/compare/v2.11.3...v2.12.0)
 

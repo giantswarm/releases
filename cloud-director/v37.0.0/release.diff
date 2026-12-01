@@ -23,7 +23,7 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - prometheus-operator-crd                                          - prometheus-operator-crd
   - name: cilium                                                     - name: cilium
-    version: 1.8.1                                                     version: 1.8.1
+    version: 1.8.1                                              |      version: 1.9.0
   - name: cilium-servicemonitors                                     - name: cilium-servicemonitors
     version: 0.2.0                                                     version: 0.2.0
     dependsOn:                                                         dependsOn:
@@ -33,7 +33,7 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: coredns                                                    - name: coredns
-    version: 1.35.0                                                    version: 1.35.0
+    version: 1.35.0                                             |      version: 1.36.0
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: coredns-extensions                                         - name: coredns-extensions
@@ -121,5 +121,5 @@ spec:                                                              spec:
     version: 1.36.7                                             |      version: 1.37.3
   - name: os-tooling                                                 - name: os-tooling
     version: 1.39.0                                             |      version: 1.40.0
-  date: "2026-11-27T13:19:40Z"                                  |    date: "2026-12-01T10:14:53Z"
+  date: "2026-11-27T13:19:40Z"                                  |    date: "2026-12-01T18:55:50Z"
   state: active                                                      state: active

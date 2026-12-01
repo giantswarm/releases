@@ -10,6 +10,8 @@
 ### Apps
 
 - cert-exporter from v2.14.0 to v2.14.2
+- cilium from v1.8.1 to v1.9.0
+- coredns from v1.35.0 to v1.36.0
 - etcd-k8s-res-count-exporter from v1.10.14 to v1.10.15
 - k8s-dns-node-cache from v2.11.3 to v2.12.0
 - metrics-server from v2.8.0 to v2.8.1
@@ -27,6 +29,28 @@
 #### Fixed
 
 - Only render the `policies.kyverno.io/v1` PolicyException when the cluster serves that API, so the chart installs on clusters without the CEL PolicyException CRD.
+
+### cilium [v1.8.1...v1.9.0](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.0)
+
+#### Changed
+
+- Narrow the Hubble Relay, Hubble UI and certificate generation network policies to the flows each component needs.
+- The sync normalizes whitespace, final newlines and script modes in the patched chart, so it passes the generic pre-commit hooks.
+- E2E tests only: bump `helm.sh/helm/v3` to `v3.22.1` and `golang.org/x/crypto` to `v0.59.0`. Helm `v3.22.1` uses `ProtonMail/go-crypto`, so the test module no longer imports `golang.org/x/crypto/openpgp` ([GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932)).
+
+### coredns [v1.35.0...v1.36.0](https://github.com/giantswarm/coredns-app/compare/v1.35.0...v1.36.0)
+
+#### Added
+
+- Add `controlPlane.updateStrategy` and `workers.updateStrategy`, which hold the update strategy defaults per Deployment. The shared `updateStrategy` is kept for backward compatibility and takes precedence where set.
+
+#### Changed
+
+- Prepare for generated CI, which publishes only to `default-catalog` and drops `giantswarm-catalog`: move the ATS kind config to `.ats/kind-config.yaml` and make the values schema strict.
+- Replace the allow-all egress NetworkPolicy with a least-privilege CiliumNetworkPolicy, with rules overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`. A narrowed NetworkPolicy is rendered when `ciliumNetworkPolicy.enabled` is false.
+- Set the default `maxUnavailable` to `0` for the control plane, so a rollout starts a new CoreDNS pod and waits for it to be ready before it removes the old one. This keeps the single-replica `coredns-controlplane` Deployment available during upgrades, and needs room for one extra pod. The workers use `25%` for both `maxUnavailable` and `maxSurge`.
+- Set `maxSurge` explicitly and fall back to `maxUnavailable: 1` when both are `0`, which Kubernetes rejects.
+- Restrict `updateStrategy.type` to the Deployment types `RollingUpdate` and `Recreate`, and drop `rollingUpdate` with `Recreate`.
 
 ### etcd-k8s-res-count-exporter [v1.10.14...v1.10.15](https://github.com/giantswarm/etcd-kubernetes-resources-count-exporter/compare/v1.10.14...v1.10.15)
 

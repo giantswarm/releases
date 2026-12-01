@@ -48,7 +48,7 @@ spec:
     dependsOn:
     - prometheus-operator-crd
   - name: cilium
-    version: 1.8.1
+    version: 1.9.0
   - name: cilium-servicemonitors
     version: 0.2.0
     dependsOn:
@@ -56,7 +56,7 @@ spec:
   - name: cluster-autoscaler
     version: 2.2.0
   - name: coredns
-    version: 1.35.0
+    version: 1.36.0
     dependsOn:
     - cilium
   - name: coredns-extensions
@@ -157,5 +157,5 @@ spec:
     version: 1.37.3
   - name: os-tooling
     version: 1.40.0
-  date: "2026-12-01T10:14:14Z"
+  date: "2026-12-01T18:55:05Z"
   state: active
