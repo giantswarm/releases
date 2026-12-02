@@ -5,7 +5,6 @@
 ### Components
 
 - Kubernetes from v1.36.6 to [v1.37.3](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.3)
-- os-tooling from v1.39.0 to v1.40.0
 
 ### Apps
 

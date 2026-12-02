@@ -45,7 +45,7 @@
     {
       "version": "37.0.0",
       "isDeprecated": false,
-      "releaseTimestamp": "2026-12-01T18:56:08Z",
+      "releaseTimestamp": "2026-12-02T07:05:13Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/eks/v37.0.0/README.md",
       "isStable": true
     }

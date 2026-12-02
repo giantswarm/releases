@@ -136,6 +136,6 @@ spec:
   - name: kubernetes
     version: 1.37.3
   - name: os-tooling
-    version: 1.40.0
-  date: "2026-12-01T18:56:27Z"
+    version: 1.39.0
+  date: "2026-12-02T07:05:14Z"
   state: active
