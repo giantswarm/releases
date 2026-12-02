@@ -21,6 +21,7 @@
 - net-exporter from v1.25.1 to v1.26.1
 - node-exporter from v1.21.1 to v1.21.2
 - observability-bundle from v3.8.1 to v3.9.0
+- security-bundle from v2.5.0 to v2.6.0
 
 ### aws-ebs-csi-driver [v4.3.3...v4.4.0](https://github.com/giantswarm/aws-ebs-csi-driver-app/compare/v4.3.3...v4.4.0)
 
@@ -169,3 +170,20 @@
 - Update architect to v10.18.0 (giantswarm/observability-bundle#523)
 - Update `prometheus-operator-crd` to 25.0.0 (Prometheus Operator CRDs v0.95.2).
 - Update `kube-prometheus-stack` to 25.0.0 (chart 93.5.0, Prometheus Operator v0.95.2).
+
+### security-bundle [v2.5.0...v2.6.0](https://github.com/giantswarm/security-bundle/compare/v2.5.0...v2.6.0)
+
+#### Added
+
+- Add the `bundle.giantswarm.io/member-chart` label with the chart name to each member `OCIRepository`, so a member can be found by label.
+
+#### Changed
+
+- Update `kyverno` (app) to v0.26.3.
+- Update `policy-api` (app) to v0.1.19.
+- Update `falco` (app) to v0.15.0.
+- Update `kubescape` (app) to v0.3.0.
+- Update `starboard-exporter` (app) to v1.3.4.
+- Update `trivy` (app) to v0.18.2.
+- Update `trivy-operator` (app) to v0.16.0.
+- Raise the `kubescape` upgrade timeout from 15m to 30m. Its node-agent DaemonSet updates one node at a time, so upgrades on clusters with about 15 nodes or more ran past 15m. Flux then rolled back to kubescape 0.1.x, which can't read the storage data that 0.2.x had already migrated, and every later upgrade attempt failed.

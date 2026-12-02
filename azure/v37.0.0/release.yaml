@@ -131,7 +131,7 @@ spec:
   - name: rbac-bootstrap
     version: 0.3.0
   - name: security-bundle
-    version: 2.5.0
+    version: 2.6.0
   - name: teleport-kube-agent
     version: 0.13.0
     dependsOn:
@@ -157,5 +157,5 @@ spec:
     version: 1.37.3
   - name: os-tooling
     version: 1.39.0
-  date: "2026-12-02T07:05:03Z"
+  date: "2026-12-02T07:06:50Z"
   state: active

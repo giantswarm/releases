@@ -80,7 +80,7 @@ spec:
   - name: rbac-bootstrap
     version: 0.3.0
   - name: security-bundle
-    version: 2.5.0
+    version: 2.6.0
   - name: teleport-kube-agent
     version: 0.13.0
     dependsOn:
@@ -100,5 +100,5 @@ spec:
     version: 0.13.0
   - name: kubernetes
     version: 1.37.1
-  date: "2026-12-01T10:13:53Z"
+  date: "2026-12-02T07:06:49Z"
   state: active

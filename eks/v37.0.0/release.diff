@@ -103,7 +103,7 @@ spec:                                                              spec:
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: security-bundle                                            - name: security-bundle
-    version: 2.5.0                                                     version: 2.5.0
+    version: 2.5.0                                              |      version: 2.6.0
   - name: teleport-kube-agent                                        - name: teleport-kube-agent
     version: 0.13.0                                                    version: 0.13.0
     dependsOn:                                                         dependsOn:
@@ -129,5 +129,5 @@ spec:                                                              spec:
     version: 1.36.6                                             |      version: 1.37.3
   - name: os-tooling                                                 - name: os-tooling
     version: 1.39.0                                                    version: 1.39.0
-  date: "2026-11-28T16:20:57Z"                                  |    date: "2026-12-02T07:05:13Z"
+  date: "2026-11-28T16:20:57Z"                                  |    date: "2026-12-02T07:06:52Z"
   state: active                                                      state: active
