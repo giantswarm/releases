@@ -87,7 +87,7 @@
     {
       "version": "37.0.0",
       "isDeprecated": false,
-      "releaseTimestamp": "2026-12-02T09:58:00Z",
+      "releaseTimestamp": "2026-12-03T11:14:22Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v37.0.0/README.md",
       "isStable": true
     }

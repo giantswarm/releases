@@ -12,16 +12,19 @@
 - azure-cloud-controller-manager from v2.2.0 to v2.3.0
 - azure-cloud-node-manager from v2.2.0 to v2.3.0
 - cert-exporter from v2.14.0 to v2.14.2
-- cilium from v1.8.1 to v1.9.0
+- cilium from v1.8.1 to v1.9.1
 - cluster-autoscaler from v2.1.2 to v2.2.0
-- coredns from v1.35.0 to v1.36.0
+- coredns from v1.35.0 to v1.36.1
 - etcd-k8s-res-count-exporter from v1.10.14 to v1.10.15
+- external-dns from v3.7.2 to v3.8.0
 - k8s-audit-metrics from v0.10.14 to v0.10.15
 - k8s-dns-node-cache from v2.11.3 to v2.12.0
 - metrics-server from v2.8.0 to v2.8.1
 - net-exporter from v1.25.1 to v1.26.1
+- network-policies from v0.6.0 to v0.6.1
 - node-exporter from v1.21.1 to v1.21.2
 - observability-bundle from v3.8.1 to v3.9.0
+- prometheus-blackbox-exporter from v0.11.0 to v0.12.0
 - security-bundle from v2.5.0 to v2.6.0
 
 ### azure-cloud-controller-manager [v2.2.0...v2.3.0](https://github.com/giantswarm/azure-cloud-controller-manager-app/compare/v2.2.0...v2.3.0)
@@ -49,7 +52,7 @@
 
 - Only render the `policies.kyverno.io/v1` PolicyException when the cluster serves that API, so the chart installs on clusters without the CEL PolicyException CRD.
 
-### cilium [v1.8.1...v1.9.0](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.0)
+### cilium [v1.8.1...v1.9.1](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.1)
 
 #### Changed
 
@@ -57,13 +60,17 @@
 - The sync normalizes whitespace, final newlines and script modes in the patched chart, so it passes the generic pre-commit hooks.
 - E2E tests only: bump `helm.sh/helm/v3` to `v3.22.1` and `golang.org/x/crypto` to `v0.59.0`. Helm `v3.22.1` uses `ProtonMail/go-crypto`, so the test module no longer imports `golang.org/x/crypto/openpgp` ([GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932)).
 
+#### Fixed
+
+- Allow DNS egress in the Hubble Relay, Hubble UI and certificate generation network policies, needed where the API server is reached by a DNS name before other policies are installed.
+
 ### cluster-autoscaler [v2.1.2...v2.2.0](https://github.com/giantswarm/cluster-autoscaler-app/compare/v2.1.2...v2.2.0)
 
 #### Changed
 
 - Chart: Update to upstream v1.37.0.
 
-### coredns [v1.35.0...v1.36.0](https://github.com/giantswarm/coredns-app/compare/v1.35.0...v1.36.0)
+### coredns [v1.35.0...v1.36.1](https://github.com/giantswarm/coredns-app/compare/v1.35.0...v1.36.1)
 
 #### Added
 
@@ -71,11 +78,17 @@
 
 #### Changed
 
+- Disable SERVFAIL caching in the public zone by default. CoreDNS 1.15 also caches the SERVFAIL it returns on an upstream timeout, which turns each lost upstream query into failures for every client of that name. `additionalZones` entries with `forward` get the same default.
 - Prepare for generated CI, which publishes only to `default-catalog` and drops `giantswarm-catalog`: move the ATS kind config to `.ats/kind-config.yaml` and make the values schema strict.
 - Replace the allow-all egress NetworkPolicy with a least-privilege CiliumNetworkPolicy, with rules overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`. A narrowed NetworkPolicy is rendered when `ciliumNetworkPolicy.enabled` is false.
 - Set the default `maxUnavailable` to `0` for the control plane, so a rollout starts a new CoreDNS pod and waits for it to be ready before it removes the old one. This keeps the single-replica `coredns-controlplane` Deployment available during upgrades, and needs room for one extra pod. The workers use `25%` for both `maxUnavailable` and `maxSurge`.
 - Set `maxSurge` explicitly and fall back to `maxUnavailable: 1` when both are `0`, which Kubernetes rejects.
 - Restrict `updateStrategy.type` to the Deployment types `RollingUpdate` and `Recreate`, and drop `rollingUpdate` with `Recreate`.
+
+#### Fixed
+
+- Render the cache `minTTL` options when set to `0`.
+- Reject a cache `ttl` of `0` in the values schema, which CoreDNS refuses at startup. Values that set `success.ttl`, `denial.ttl` or `cache.ttl` to `0` now fail the upgrade: use `disable.success` or `disable.denial` to turn caching off.
 
 ### etcd-k8s-res-count-exporter [v1.10.14...v1.10.15](https://github.com/giantswarm/etcd-kubernetes-resources-count-exporter/compare/v1.10.14...v1.10.15)
 
@@ -93,6 +106,33 @@
 
 - Fix ARM64 images.
 - The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
+
+### external-dns [v3.7.2...v3.8.0](https://github.com/giantswarm/external-dns-app/compare/v3.7.2...v3.8.0)
+
+#### Added
+
+- `serviceTypeFilter` value, rendered as `--service-type-filter`. Set it instead of passing the flag through `extraArgs`, so the RBAC follows it.
+
+#### Changed
+
+- Replace the allow-all egress NetworkPolicy with least-privilege rules. `ciliumNetworkPolicy.enabled`, which had no effect, now renders a CiliumNetworkPolicy instead of the NetworkPolicy, with rules overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`.
+- Limit metrics ingress to `alloy-metrics`.
+- Update upstream chart to v1.24.0 (external-dns v0.24.0):
+  - Add `fqdnTemplates`, `eventsEmit` and `hostUsers` values.
+  - Default the webhook container to a restricted security context.
+  - Validate `DNSEndpoint` and `DNSRecord` CRDs at admission. Existing objects that fail validation can no longer be updated until fixed.
+  - `gateway-httproute`: a hostname from an annotation or FQDN template now suppresses the listener hostname fallback, so with `policy: sync` records previously created from the listener get deleted.
+  - `gateway-tcproute` requires Gateway API CRDs v1.6.0 or newer.
+- Render no network policy when `hostNetwork` is enabled.
+- **Breaking**: Install CRDs from the `giantswarm/external-dns-crds` image with a pre-install and pre-upgrade hook Job instead of the `kubectl-apply-job` subchart. The `kubectlApplyJob` values are removed and have to be dropped from user values.
+
+#### Fixed
+
+- Grant cluster-scoped read access to Gateway API `listenersets` when `enableGatewayListenerSets` is set together with `namespaced`. ExternalDNS always watches ListenerSets cluster-wide, so the namespaced `Role` was not enough and ExternalDNS failed to sync.
+- Grant cluster-scoped read access to `namespaces` when `namespaced` and `gatewayNamespace` are set with a Gateway source. ExternalDNS lists Namespaces cluster-wide for Gateway sources even with `--gateway-namespace`, so without the `ClusterRole` it failed to sync.
+- Grant cluster-scoped read access to Gateway API `gateways` when `namespaced` is set with a Gateway source and no `gatewayNamespace`. ExternalDNS lists Gateways in `--gateway-namespace` and ignores `--namespace`, so without `gatewayNamespace` it lists them cluster-wide and the namespaced `Role` was not enough.
+- Grant cluster-scoped `list`/`watch` on `nodes` when `namespaced` is set with the `node`, `pod` or `service` source. ExternalDNS lists Nodes cluster-wide for these sources, so without the `ClusterRole` it failed to sync. For `service` this only applies when the new `serviceTypeFilter` value is empty or includes `NodePort`.
+- Name the cluster-scoped `ClusterRole`s and `ClusterRoleBinding`s of a namespaced install after the release namespace as well (`<fullname>-<namespace>-<suffix>`), so namespaced releases with the same name in different namespaces no longer conflict. The existing `<fullname>-namespaces` objects are replaced on upgrade.
 
 ### k8s-audit-metrics [v0.10.14...v0.10.15](https://github.com/giantswarm/k8s-audit-metrics/compare/v0.10.14...v0.10.15)
 
@@ -150,6 +190,16 @@
 
 - Remove the unused `controlPlaneSubnets` value.
 
+### network-policies [v0.6.0...v0.6.1](https://github.com/giantswarm/network-policies-app/compare/v0.6.0...v0.6.1)
+
+#### Added
+
+- Add `allowEgressToDNS.nodeLocal` to allow DNS to a resolver on the node itself, such as AKS LocalDNS.
+
+#### Changed
+
+- Align the chart `appVersion` with the chart version.
+
 ### node-exporter [v1.21.1...v1.21.2](https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...v1.21.2)
 
 #### Added
@@ -168,6 +218,12 @@
 - Update architect to v10.18.0 (giantswarm/observability-bundle#523)
 - Update `prometheus-operator-crd` to 25.0.0 (Prometheus Operator CRDs v0.95.2).
 - Update `kube-prometheus-stack` to 25.0.0 (chart 93.5.0, Prometheus Operator v0.95.2).
+
+### prometheus-blackbox-exporter [v0.11.0...v0.12.0](https://github.com/giantswarm/prometheus-blackbox-exporter-app/compare/v0.11.0...v0.12.0)
+
+#### Changed
+
+- The DaemonSet tolerates every `NoSchedule` taint, so it runs on all nodes, including dedicated node pools with their own taints. It only tolerated the control-plane and `kubernetes.io/arch=arm64` taints before.
 
 ### security-bundle [v2.5.0...v2.6.0](https://github.com/giantswarm/security-bundle/compare/v2.5.0...v2.6.0)
 

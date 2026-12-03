@@ -29,13 +29,13 @@ spec:
     dependsOn:
     - prometheus-operator-crd
   - name: cilium
-    version: 1.9.0
+    version: 1.9.1
   - name: cilium-servicemonitors
     version: 0.2.0
     dependsOn:
     - prometheus-operator-crd
   - name: external-dns
-    version: 3.7.2
+    version: 3.8.0
     dependsOn:
     - prometheus-operator-crd
     - vertical-pod-autoscaler-crd
@@ -55,7 +55,7 @@ spec:
     - vertical-pod-autoscaler-crd
     - cilium
   - name: network-policies
-    version: 0.6.0
+    version: 0.6.1
     dependsOn:
     - cilium
   - name: node-exporter
@@ -73,7 +73,7 @@ spec:
   - name: priority-classes
     version: 0.3.1
   - name: prometheus-blackbox-exporter
-    version: 0.11.0
+    version: 0.12.0
     dependsOn:
     - prometheus-operator-crd
     - vertical-pod-autoscaler-crd
@@ -100,5 +100,5 @@ spec:
     version: 0.13.0
   - name: kubernetes
     version: 1.37.1
-  date: "2026-12-02T07:06:49Z"
+  date: "2026-12-03T11:13:05Z"
   state: active

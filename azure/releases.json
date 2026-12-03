@@ -115,7 +115,7 @@
     {
       "version": "37.0.0",
       "isDeprecated": false,
-      "releaseTimestamp": "2026-12-02T09:57:11Z",
+      "releaseTimestamp": "2026-12-03T11:13:30Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/azure/v37.0.0/README.md",
       "isStable": true
     }

@@ -10,14 +10,16 @@
 ### Apps
 
 - cert-exporter from v2.14.0 to v2.14.2
-- cilium from v1.8.1 to v1.9.0
-- coredns from v1.35.0 to v1.36.0
+- cilium from v1.8.1 to v1.9.1
+- coredns from v1.35.0 to v1.36.1
 - etcd-k8s-res-count-exporter from v1.10.14 to v1.10.15
 - k8s-dns-node-cache from v2.11.3 to v2.12.0
 - metrics-server from v2.8.0 to v2.8.1
 - net-exporter from v1.25.1 to v1.26.1
+- network-policies from v0.6.0 to v0.6.1
 - node-exporter from v1.21.1 to v1.21.2
 - observability-bundle from v3.8.1 to v3.9.0
+- prometheus-blackbox-exporter from v0.11.0 to v0.12.0
 - security-bundle from v2.5.0 to v2.6.0
 
 ### cert-exporter [v2.14.0...v2.14.2](https://github.com/giantswarm/cert-exporter/compare/v2.14.0...v2.14.2)
@@ -31,7 +33,7 @@
 
 - Only render the `policies.kyverno.io/v1` PolicyException when the cluster serves that API, so the chart installs on clusters without the CEL PolicyException CRD.
 
-### cilium [v1.8.1...v1.9.0](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.0)
+### cilium [v1.8.1...v1.9.1](https://github.com/giantswarm/cilium-app/compare/v1.8.1...v1.9.1)
 
 #### Changed
 
@@ -39,7 +41,11 @@
 - The sync normalizes whitespace, final newlines and script modes in the patched chart, so it passes the generic pre-commit hooks.
 - E2E tests only: bump `helm.sh/helm/v3` to `v3.22.1` and `golang.org/x/crypto` to `v0.59.0`. Helm `v3.22.1` uses `ProtonMail/go-crypto`, so the test module no longer imports `golang.org/x/crypto/openpgp` ([GO-2026-5932](https://pkg.go.dev/vuln/GO-2026-5932)).
 
-### coredns [v1.35.0...v1.36.0](https://github.com/giantswarm/coredns-app/compare/v1.35.0...v1.36.0)
+#### Fixed
+
+- Allow DNS egress in the Hubble Relay, Hubble UI and certificate generation network policies, needed where the API server is reached by a DNS name before other policies are installed.
+
+### coredns [v1.35.0...v1.36.1](https://github.com/giantswarm/coredns-app/compare/v1.35.0...v1.36.1)
 
 #### Added
 
@@ -47,11 +53,17 @@
 
 #### Changed
 
+- Disable SERVFAIL caching in the public zone by default. CoreDNS 1.15 also caches the SERVFAIL it returns on an upstream timeout, which turns each lost upstream query into failures for every client of that name. `additionalZones` entries with `forward` get the same default.
 - Prepare for generated CI, which publishes only to `default-catalog` and drops `giantswarm-catalog`: move the ATS kind config to `.ats/kind-config.yaml` and make the values schema strict.
 - Replace the allow-all egress NetworkPolicy with a least-privilege CiliumNetworkPolicy, with rules overridable through `ciliumNetworkPolicy.egress` and `ciliumNetworkPolicy.ingress`. A narrowed NetworkPolicy is rendered when `ciliumNetworkPolicy.enabled` is false.
 - Set the default `maxUnavailable` to `0` for the control plane, so a rollout starts a new CoreDNS pod and waits for it to be ready before it removes the old one. This keeps the single-replica `coredns-controlplane` Deployment available during upgrades, and needs room for one extra pod. The workers use `25%` for both `maxUnavailable` and `maxSurge`.
 - Set `maxSurge` explicitly and fall back to `maxUnavailable: 1` when both are `0`, which Kubernetes rejects.
 - Restrict `updateStrategy.type` to the Deployment types `RollingUpdate` and `Recreate`, and drop `rollingUpdate` with `Recreate`.
+
+#### Fixed
+
+- Render the cache `minTTL` options when set to `0`.
+- Reject a cache `ttl` of `0` in the values schema, which CoreDNS refuses at startup. Values that set `success.ttl`, `denial.ttl` or `cache.ttl` to `0` now fail the upgrade: use `disable.success` or `disable.denial` to turn caching off.
 
 ### etcd-k8s-res-count-exporter [v1.10.14...v1.10.15](https://github.com/giantswarm/etcd-kubernetes-resources-count-exporter/compare/v1.10.14...v1.10.15)
 
@@ -110,6 +122,16 @@
 
 - Remove the unused `controlPlaneSubnets` value.
 
+### network-policies [v0.6.0...v0.6.1](https://github.com/giantswarm/network-policies-app/compare/v0.6.0...v0.6.1)
+
+#### Added
+
+- Add `allowEgressToDNS.nodeLocal` to allow DNS to a resolver on the node itself, such as AKS LocalDNS.
+
+#### Changed
+
+- Align the chart `appVersion` with the chart version.
+
 ### node-exporter [v1.21.1...v1.21.2](https://github.com/giantswarm/node-exporter-app/compare/v1.21.1...v1.21.2)
 
 #### Added
@@ -128,6 +150,12 @@
 - Update architect to v10.18.0 (giantswarm/observability-bundle#523)
 - Update `prometheus-operator-crd` to 25.0.0 (Prometheus Operator CRDs v0.95.2).
 - Update `kube-prometheus-stack` to 25.0.0 (chart 93.5.0, Prometheus Operator v0.95.2).
+
+### prometheus-blackbox-exporter [v0.11.0...v0.12.0](https://github.com/giantswarm/prometheus-blackbox-exporter-app/compare/v0.11.0...v0.12.0)
+
+#### Changed
+
+- The DaemonSet tolerates every `NoSchedule` taint, so it runs on all nodes, including dedicated node pools with their own taints. It only tolerated the control-plane and `kubernetes.io/arch=arm64` taints before.
 
 ### security-bundle [v2.5.0...v2.6.0](https://github.com/giantswarm/security-bundle/compare/v2.5.0...v2.6.0)
 

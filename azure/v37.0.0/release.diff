@@ -48,7 +48,7 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - prometheus-operator-crd                                          - prometheus-operator-crd
   - name: cilium                                                     - name: cilium
-    version: 1.8.1                                              |      version: 1.9.0
+    version: 1.8.1                                              |      version: 1.9.1
   - name: cilium-servicemonitors                                     - name: cilium-servicemonitors
     version: 0.2.0                                                     version: 0.2.0
     dependsOn:                                                         dependsOn:
@@ -56,7 +56,7 @@ spec:                                                              spec:
   - name: cluster-autoscaler                                         - name: cluster-autoscaler
     version: 2.1.2                                              |      version: 2.2.0
   - name: coredns                                                    - name: coredns
-    version: 1.35.0                                             |      version: 1.36.0
+    version: 1.35.0                                             |      version: 1.36.1
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: coredns-extensions                                         - name: coredns-extensions
@@ -75,7 +75,7 @@ spec:                                                              spec:
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: external-dns                                               - name: external-dns
-    version: 3.7.2                                                     version: 3.7.2
+    version: 3.7.2                                              |      version: 3.8.0
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
     - prometheus-operator-crd                                          - prometheus-operator-crd
@@ -106,7 +106,7 @@ spec:                                                              spec:
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: network-policies                                           - name: network-policies
-    version: 0.6.0                                                     version: 0.6.0
+    version: 0.6.0                                              |      version: 0.6.1
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: node-exporter                                              - name: node-exporter
@@ -124,7 +124,7 @@ spec:                                                              spec:
   - name: priority-classes                                           - name: priority-classes
     version: 0.3.1                                                     version: 0.3.1
   - name: prometheus-blackbox-exporter                               - name: prometheus-blackbox-exporter
-    version: 0.11.0                                                    version: 0.11.0
+    version: 0.11.0                                             |      version: 0.12.0
     dependsOn:                                                         dependsOn:
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
@@ -157,5 +157,5 @@ spec:                                                              spec:
     version: 1.36.7                                             |      version: 1.37.3
   - name: os-tooling                                                 - name: os-tooling
     version: 1.39.0                                             |      version: 1.40.0
-  date: "2026-11-27T13:19:37Z"                                  |    date: "2026-12-02T09:57:11Z"
+  date: "2026-11-27T13:19:37Z"                                  |    date: "2026-12-03T11:13:30Z"
   state: active                                                      state: active
