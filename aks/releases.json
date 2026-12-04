@@ -16,7 +16,7 @@
     },
     {
       "version": "36.2.0",
-      "isDeprecated": true,
+      "isDeprecated": false,
       "releaseTimestamp": "2026-11-03T09:30:45Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/aks/v36.2.0/README.md",
       "isStable": true
@@ -33,6 +33,13 @@
       "isDeprecated": false,
       "releaseTimestamp": "2026-11-25T05:50:33Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/aks/v36.3.0/README.md",
+      "isStable": true
+    },
+    {
+      "version": "37.0.0",
+      "isDeprecated": false,
+      "releaseTimestamp": "2026-12-04T17:40:42Z",
+      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/aks/v37.0.0/README.md",
       "isStable": true
     }
   ],
