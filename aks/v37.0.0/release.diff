@@ -97,8 +97,8 @@ spec:                                                              spec:
   components:                                                        components:
   - name: cluster-aks                                                - name: cluster-aks
     catalog: cluster                                                   catalog: cluster
-    version: 0.13.0                                                    version: 0.13.0
+    version: 0.13.0                                             |      version: 1.0.0
   - name: kubernetes                                                 - name: kubernetes
     version: 1.36.5                                             |      version: 1.37.1
-  date: "2026-11-25T05:50:33Z"                                  |    date: "2026-12-03T11:13:05Z"
+  date: "2026-11-25T05:50:33Z"                                  |    date: "2026-12-04T17:40:42Z"
   state: active                                                      state: active
