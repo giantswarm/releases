@@ -1,0 +1,52 @@
+# :zap: Giant Swarm Release v37.1.0 for VMware Cloud Director :zap:
+
+## Changes compared to v37.0.0
+
+### Components
+
+- Kubernetes from v1.37.3 to [v1.37.4](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.4)
+- os-tooling from v1.40.0 to v1.41.0
+
+### Apps
+
+- cilium-servicemonitors from v0.2.0 to v0.3.0
+- cloud-provider-cloud-director from v0.6.1 to v0.6.2
+- security-bundle from v2.6.0 to v2.7.0
+
+### cilium-servicemonitors [v0.2.0...v0.3.0](https://github.com/giantswarm/cilium-servicemonitors-app/compare/v0.2.0...v0.3.0)
+
+#### Added
+
+- Optionally scrape the Hubble flow metrics of the Cilium agents (`hubbleMetrics.enabled`, off by default).
+- Declare the `io.giantswarm.application.managed` (`true`) annotation, the last field this
+
+#### Fixed
+
+- Relabeling settings are lists validated against the relabel config, and `releaseLabel` is declared.
+- Set the team label from the chart annotation.
+- Align the chart `appVersion` with the chart version.
+- The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
+
+### cloud-provider-cloud-director [v0.6.1...v0.6.2](https://github.com/giantswarm/cloud-provider-cloud-director-app/compare/v0.6.1...v0.6.2)
+
+#### Changed
+
+- Replace the allow-all egress policy of the CSI controller with a CiliumNetworkPolicy limited to the kube-apiserver and the Cloud Director API, and deny its ingress.
+- Update architect to v10.12.2 (giantswarm/cloud-provider-cloud-director-app#196)
+- Update architect to v10.13.1 (giantswarm/cloud-provider-cloud-director-app#200)
+- Update architect to v10.13.5 (giantswarm/cloud-provider-cloud-director-app#205)
+- Update architect to v10.14.7 (giantswarm/cloud-provider-cloud-director-app#212)
+- Update architect to v10.15.1 (giantswarm/cloud-provider-cloud-director-app#221)
+- Update architect to v10.16.3 (giantswarm/cloud-provider-cloud-director-app#222)
+- Update architect to v10.16.5 (giantswarm/cloud-provider-cloud-director-app#224)
+- Update architect to v10.16.7 (giantswarm/cloud-provider-cloud-director-app#227)
+- Update architect to v10.17.2 (giantswarm/cloud-provider-cloud-director-app#230)
+- Update architect to v10.18.0 (giantswarm/cloud-provider-cloud-director-app#241)
+- Update architect to v10.19.0 (giantswarm/cloud-provider-cloud-director-app#245)
+
+### security-bundle [v2.6.0...v2.7.0](https://github.com/giantswarm/security-bundle/compare/v2.6.0...v2.7.0)
+
+#### Changed
+
+- Update `kyverno-policies` (app) to v0.29.0.
+- Update `starboard-exporter` (app) to v1.3.6.

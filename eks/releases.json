@@ -48,6 +48,13 @@
       "releaseTimestamp": "2026-12-03T11:14:44Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/eks/v37.0.0/README.md",
       "isStable": true
+    },
+    {
+      "version": "37.1.0",
+      "isDeprecated": false,
+      "releaseTimestamp": "2026-12-14T09:30:20Z",
+      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/eks/v37.1.0/README.md",
+      "isStable": true
     }
   ],
   "sourceUrl": "https://github.com/giantswarm/releases",

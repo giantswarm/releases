@@ -12,6 +12,8 @@ to all Giant Swarm installations.
 ## AWS
 
 - v37
+  - v37.1
+    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/capa/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/capa/v37.0.0)
 
@@ -218,6 +220,8 @@ to all Giant Swarm installations.
 ## Azure
 
 - v37
+  - v37.1
+    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/azure/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/azure/v37.0.0)
 
@@ -447,6 +451,8 @@ to all Giant Swarm installations.
 ## vSphere
 
 - v37
+  - v37.1
+    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/vsphere/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/vsphere/v37.0.0)
 
@@ -545,6 +551,8 @@ to all Giant Swarm installations.
 ## VMware Cloud Director
 
 - v37
+  - v37.1
+    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/cloud-director/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/cloud-director/v37.0.0)
 
@@ -650,6 +658,8 @@ to all Giant Swarm installations.
 ## EKS
 
 - v37
+  - v37.1
+    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/eks/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/eks/v37.0.0)
 
@@ -680,6 +690,8 @@ to all Giant Swarm installations.
 ## AKS
 
 - v37
+  - v37.1
+    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/aks/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/aks/v37.0.0)
 
