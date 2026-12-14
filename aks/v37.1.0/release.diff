@@ -99,6 +99,6 @@ spec:                                                              spec:
     catalog: cluster                                                   catalog: cluster
     version: 1.0.0                                                     version: 1.0.0
   - name: kubernetes                                                 - name: kubernetes
-    version: 1.37.1                                                    version: 1.37.1
+    version: 1.37.1                                             |      version: 1.37.2
   date: "2026-12-04T17:40:42Z"                                  |    date: "2026-12-14T09:29:03Z"
   state: active                                                      state: active

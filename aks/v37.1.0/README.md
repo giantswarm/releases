@@ -2,6 +2,9 @@
 
 ## Changes compared to v37.0.0
 
+### Components
+
+- Kubernetes from v1.37.1 to [v1.37.2](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.2)
 
 ### Apps
 
