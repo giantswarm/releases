@@ -11,6 +11,7 @@
 
 - aws-nth-bundle from v2.1.1 to v2.2.0
 - cilium-servicemonitors from v0.2.0 to v0.3.0
+- metrics-server from v2.8.1 to v2.8.2
 - security-bundle from v2.6.0 to v2.7.0
 
 ### aws-nth-bundle [v2.1.1...v2.2.0](https://github.com/giantswarm/aws-nth-bundle/compare/v2.1.1...v2.2.0)
@@ -43,6 +44,12 @@
 - Set the team label from the chart annotation.
 - Align the chart `appVersion` with the chart version.
 - The `helm.sh/chart` label is valid for long chart versions: the 63-character cut trims the whole trailing run of `-`, `.` and `_`.
+
+### metrics-server [v2.8.1...v2.8.2](https://github.com/giantswarm/metrics-server-app/compare/v2.8.1...v2.8.2)
+
+#### Fixed
+
+- Allow metrics-server to reach the kubelet port of private IP addresses in its CiliumNetworkPolicy. While a node joins or leaves the cluster, Cilium does not count its IP address as part of the cluster, so the scrapes of that node were denied and counted as network policy drops.
 
 ### security-bundle [v2.6.0...v2.7.0](https://github.com/giantswarm/security-bundle/compare/v2.6.0...v2.7.0)
 

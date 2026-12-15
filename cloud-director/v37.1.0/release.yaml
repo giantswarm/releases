@@ -58,7 +58,7 @@ spec:
     - kyverno-crds
     - prometheus-operator-crd
   - name: metrics-server
-    version: 2.8.1
+    version: 2.8.2
     dependsOn:
     - cilium
     - kyverno-crds
@@ -121,5 +121,5 @@ spec:
     version: 1.37.4
   - name: os-tooling
     version: 1.41.0
-  date: "2026-12-14T09:30:01Z"
+  date: "2026-12-15T10:29:03Z"
   state: active

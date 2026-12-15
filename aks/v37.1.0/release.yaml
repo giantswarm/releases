@@ -48,6 +48,8 @@ spec:
     - kyverno-crds
     - prometheus-operator-crd
     - cilium
+  - name: metrics-server
+    version: 2.8.2
   - name: net-exporter
     version: 1.26.1
     dependsOn:
@@ -100,5 +102,5 @@ spec:
     version: 1.0.0
   - name: kubernetes
     version: 1.37.2
-  date: "2026-12-14T09:29:03Z"
+  date: "2026-12-15T10:29:02Z"
   state: active

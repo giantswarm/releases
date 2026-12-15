@@ -109,7 +109,7 @@ spec:
   - name: karpenter-taint-remover
     version: 1.1.0
   - name: metrics-server
-    version: 2.8.2-rcac6467at20261215063148h9d6f520
+    version: 2.8.2
     dependsOn:
     - cilium
     - kyverno-crds
@@ -177,5 +177,5 @@ spec:
     version: 1.37.4
   - name: os-tooling
     version: 1.41.0
-  date: "2026-12-14T09:29:27Z"
+  date: "2026-12-15T10:29:03Z"
   state: active
