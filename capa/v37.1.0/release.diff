@@ -172,10 +172,10 @@ spec:                                                              spec:
   - name: containerd                                                 - name: containerd
     version: 2.3.2                                                     version: 2.3.2
   - name: flatcar                                                    - name: flatcar
-    version: 4757.2.4                                                  version: 4757.2.4
+    version: 4757.2.4                                           |      version: 4757.2.5
   - name: kubernetes                                                 - name: kubernetes
     version: 1.37.3                                             |      version: 1.37.4
   - name: os-tooling                                                 - name: os-tooling
-    version: 1.40.0                                             |      version: 1.41.0
-  date: "2026-12-03T11:14:00Z"                                  |    date: "2026-12-15T10:29:03Z"
+    version: 1.40.0                                             |      version: 1.42.0
+  date: "2026-12-03T11:14:00Z"                                  |    date: "2026-12-15T12:30:04Z"
   state: active                                                      state: active

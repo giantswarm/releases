@@ -4,8 +4,9 @@
 
 ### Components
 
+- Flatcar from v4757.2.4 to [v4757.2.5](https://www.flatcar.org/releases/#release-4757.2.5)
 - Kubernetes from v1.37.3 to [v1.37.4](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.4)
-- os-tooling from v1.40.0 to v1.41.0
+- os-tooling from v1.40.0 to v1.42.0
 
 ### Apps
 

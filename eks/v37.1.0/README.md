@@ -4,14 +4,17 @@
 
 ### Components
 
-- cluster-eks from v4.2.1 to v4.3.0
+- cluster-eks from v4.2.1 to v4.4.0
+- Flatcar from v4757.2.4 to [v4757.2.5](https://www.flatcar.org/releases/#release-4757.2.5)
 - Kubernetes from v1.37.3 to [v1.37.4](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.4)
-- os-tooling from v1.40.0 to v1.41.0
+- os-tooling from v1.40.0 to v1.42.0
 
-### cluster-eks [v4.2.1...v4.3.0](https://github.com/giantswarm/cluster-eks/compare/v4.2.1...v4.3.0)
+### cluster-eks [v4.2.1...v4.4.0](https://github.com/giantswarm/cluster-eks/compare/v4.2.1...v4.4.0)
 
 #### Changed
 
+- Chart: Pull the `cluster` dependency from `oci://gsoci.azurecr.io/charts/giantswarm` instead of the HTTP `cluster-catalog`.
+- Karpenter: Render the kubelet reservations and eviction threshold on the `KarpenterMachinePool`, with the values aws-resolver-rules-operator hardcodes today, so the `EC2NodeClass` keeps them once the operator takes the kubelet configuration from the `KarpenterMachinePool`.
 - Breaking change: Replace the single OIDC identity provider of `global.controlPlane.oidc` with up to 10 providers in `global.controlPlane.oidc.eks.issuers`, keyed by the identity provider config name, and render them into `oidcIdentityProviderConfigs`. This requires a CAPA version that supports `oidcIdentityProviderConfigs`. The schema now rejects the previous fields below `global.controlPlane.oidc`.
 
 ### Apps
