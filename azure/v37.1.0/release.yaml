@@ -148,7 +148,7 @@ spec:
   components:
   - name: cluster-azure
     catalog: cluster
-    version: 10.7.0
+    version: 10.7.1
   - name: containerd
     version: 2.3.2
   - name: flatcar
@@ -157,5 +157,5 @@ spec:
     version: 1.37.4
   - name: os-tooling
     version: 1.41.0
-  date: "2026-12-14T09:29:46Z"
+  date: "2026-12-15T09:58:49Z"
   state: active

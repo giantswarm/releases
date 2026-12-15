@@ -4,8 +4,24 @@
 
 ### Components
 
+- cluster-azure from v10.7.0 to v10.7.1
 - Kubernetes from v1.37.3 to [v1.37.4](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.4)
 - os-tooling from v1.40.0 to v1.41.0
+
+### cluster-azure [v10.7.0...v10.7.1](https://github.com/giantswarm/cluster-azure/compare/v10.7.0...v10.7.1)
+
+#### Changed
+
+- Chart: Pull the `cluster` dependency from `oci://gsoci.azurecr.io/charts/giantswarm` instead of the HTTP `cluster-catalog`.
+- Reference control plane data disks by `/dev/disk/azure/data/by-lun/<lun>` instead of `/dev/disk/azure/scsi1/lun<lun>`, so that control plane nodes also find their etcd, containerd, and kubelet disks on VM sizes with an NVMe disk controller, such as the v6 sizes.
+
+#### Removed
+
+- Remove the unused `internal.teleport.version` value. No template read it.
+
+#### Fixed
+
+- Retry failed upgrades of the Azure `HelmRelease` objects indefinitely, consistent with other `cluster*` charts, so that one failed upgrade no longer leaves them stalled.
 
 ### Apps
 
