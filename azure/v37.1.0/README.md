@@ -5,8 +5,9 @@
 ### Components
 
 - cluster-azure from v10.7.0 to v10.7.1
+- Flatcar from v4757.2.4 to [v4757.2.5](https://www.flatcar.org/releases/#release-4757.2.5)
 - Kubernetes from v1.37.3 to [v1.37.4](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md#v1.37.4)
-- os-tooling from v1.40.0 to v1.41.0
+- os-tooling from v1.40.0 to v1.42.0
 
 ### cluster-azure [v10.7.0...v10.7.1](https://github.com/giantswarm/cluster-azure/compare/v10.7.0...v10.7.1)
 
