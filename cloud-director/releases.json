@@ -2,14 +2,14 @@
   "releases": [
     {
       "version": "34.5.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-07-23T07:16:22Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v34.5.0/README.md",
       "isStable": true
     },
     {
       "version": "35.0.1",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-08-25T13:45:14Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v35.0.1/README.md",
       "isStable": true
@@ -65,14 +65,14 @@
     },
     {
       "version": "36.2.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-10-27T15:46:01Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v36.2.0/README.md",
       "isStable": true
     },
     {
       "version": "36.2.1",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-11-24T15:58:12Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v36.2.1/README.md",
       "isStable": true

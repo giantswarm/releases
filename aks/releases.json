@@ -37,7 +37,7 @@
     },
     {
       "version": "37.0.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-12-04T17:40:42Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/aks/v37.0.0/README.md",
       "isStable": true
