@@ -2,7 +2,7 @@
   "releases": [
     {
       "version": "34.5.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-07-23T07:16:18Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v34.5.0/README.md",
       "isStable": true
@@ -51,7 +51,7 @@
     },
     {
       "version": "36.1.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-10-06T17:13:17Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v36.1.0/README.md",
       "isStable": true
@@ -72,7 +72,7 @@
     },
     {
       "version": "36.2.1",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-11-24T15:58:05Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v36.2.1/README.md",
       "isStable": true
@@ -86,7 +86,7 @@
     },
     {
       "version": "37.0.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-12-03T11:15:06Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v37.0.0/README.md",
       "isStable": true
