@@ -470,17 +470,17 @@ to all Giant Swarm installations.
   - v35.3
     - [v35.3.0](https://github.com/giantswarm/releases/tree/master/vsphere/v35.3.0)
   - v35.2
-    - [v35.2.1](https://github.com/giantswarm/releases/tree/master/vsphere/v35.2.1)
-    - [v35.2.0](https://github.com/giantswarm/releases/tree/master/vsphere/v35.2.0)
+    - [v35.2.1](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v35.2.1)
+    - [v35.2.0](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v35.2.0)
   - v35.1
-    - [v35.1.1](https://github.com/giantswarm/releases/tree/master/vsphere/v35.1.1)
+    - [v35.1.1](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v35.1.1)
   - v35.0
-    - [v35.0.1](https://github.com/giantswarm/releases/tree/master/vsphere/v35.0.1)
+    - [v35.0.1](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v35.0.1)
     - [v35.0.0](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v35.0.0)
 
 - v34
   - v34.5
-    - [v34.5.0](https://github.com/giantswarm/releases/tree/master/vsphere/v34.5.0)
+    - [v34.5.0](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v34.5.0)
   - v34.4
     - [v34.4.0](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v34.4.0)
   - v34.3
