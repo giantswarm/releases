@@ -239,21 +239,21 @@ to all Giant Swarm installations.
   - v35.3
     - [v35.3.0](https://github.com/giantswarm/releases/tree/master/azure/v35.3.0)
   - v35.2
-    - [v35.2.3](https://github.com/giantswarm/releases/tree/master/azure/v35.2.3)
-    - [v35.2.2](https://github.com/giantswarm/releases/tree/master/azure/v35.2.2)
-    - [v35.2.1](https://github.com/giantswarm/releases/tree/master/azure/v35.2.1)
-    - [v35.2.0](https://github.com/giantswarm/releases/tree/master/azure/v35.2.0)
+    - [v35.2.3](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.2.3)
+    - [v35.2.2](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.2.2)
+    - [v35.2.1](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.2.1)
+    - [v35.2.0](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.2.0)
   - v35.1
-    - [v35.1.2](https://github.com/giantswarm/releases/tree/master/azure/v35.1.2)
-    - [v35.1.1](https://github.com/giantswarm/releases/tree/master/azure/v35.1.1)
-    - [v35.1.0](https://github.com/giantswarm/releases/tree/master/azure/v35.1.0)
+    - [v35.1.2](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.1.2)
+    - [v35.1.1](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.1.1)
+    - [v35.1.0](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.1.0)
   - v35.0
-    - [v35.0.1](https://github.com/giantswarm/releases/tree/master/azure/v35.0.1)
+    - [v35.0.1](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.0.1)
     - [v35.0.0](https://github.com/giantswarm/releases/tree/master/azure/archived/v35.0.0)
 
 - v34
   - v34.5
-    - [v34.5.0](https://github.com/giantswarm/releases/tree/master/azure/v34.5.0)
+    - [v34.5.0](https://github.com/giantswarm/releases/tree/master/azure/archived/v34.5.0)
   - v34.4
     - [v34.4.0](https://github.com/giantswarm/releases/tree/master/azure/archived/v34.4.0)
   - v34.3
