@@ -220,8 +220,6 @@ to all Giant Swarm installations.
 ## Azure
 
 - v37
-  - v37.1
-    - [v37.1.0](https://github.com/giantswarm/releases/tree/master/azure/v37.1.0)
   - v37.0
     - [v37.0.0](https://github.com/giantswarm/releases/tree/master/azure/v37.0.0)
 
