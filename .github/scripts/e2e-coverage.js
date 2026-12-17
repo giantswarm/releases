@@ -278,10 +278,12 @@ const main = async () => {
     headFingerprints.set(filename, await fileFingerprint(filename, headSha))
   }
 
-  // Compares file by file and stops at the first difference, so a commit whose content
-  // has moved on usually costs a single request rather than one per release.
-  const hasSameContentAsHead = async (sha) => {
-    for (const filename of releaseFiles) {
+  // Content is compared per provider: the suites of a provider only test that provider's
+  // releases, so a version bump for one provider leaves the results of the others valid.
+  const releaseFilesOf = (provider) => releaseFiles.filter(filename => filename.startsWith(`${provider}/`))
+
+  const hasSameContentAsHead = async (provider, sha) => {
+    for (const filename of releaseFilesOf(provider)) {
       if (await fileFingerprint(filename, sha) !== headFingerprints.get(filename)) return false
     }
     return true
@@ -302,17 +304,20 @@ const main = async () => {
 
   // The suite check runs that could possibly matter, so a commit carrying nothing new can
   // be skipped without paying for a content comparison.
-  const wantedCheckNames = new Set()
+  const wantedCheckNames = new Map() // check name → provider dir
   for (const provider of releases.keys()) {
     for (const suite of EXPECTED_SUITES[provider]) {
-      wantedCheckNames.add(SUITE_CHECK_PREFIX + CHECK_NAME_FORMATS[suite].replace('{capi}', capiNames[provider] || provider))
+      wantedCheckNames.set(SUITE_CHECK_PREFIX + CHECK_NAME_FORMATS[suite].replace('{capi}', capiNames[provider] || provider), provider)
     }
   }
 
   const checkRunsBySha = new Map()
   const validShas = []
   const seenSuites = new Set()
-  let contentSince = null
+  // Providers whose release content differed from head at a commit already scanned.
+  // Their results from that commit and older ones no longer count.
+  const supersededProviders = new Set()
+  const contentSince = new Map() // provider dir → timestamp its current content first appeared
   let scanned = 0
 
   // Newest first, so the most recent result for a suite is seen first.
@@ -331,29 +336,56 @@ const main = async () => {
     scanned++
     const runs = await listCheckRuns(sha)
 
+    let counted = runs
     if (sha !== headSha) {
-      // Only worth a content comparison if it carries a result we don't have yet.
-      const adds = runs.some(run => wantedCheckNames.has(run.name) && !seenSuites.has(run.name))
-      if (!adds) continue
-      if (!await hasSameContentAsHead(sha)) {
-        // Release content moves forward, so anything older than this carries content that
-        // has since been superseded. Stopping here keeps the number of requests small. The
-        // theoretical miss - content reverted to an earlier state - only costs a re-run.
-        log(`Ignoring results from ${sha.substring(0, 7)} and older: release content differs from head`)
-        break
+      // Only worth a content comparison for the providers this commit carries a result
+      // for that we don't have yet.
+      const providersWithNewResults = new Set(runs
+        .filter(run => wantedCheckNames.has(run.name) && !seenSuites.has(run.name))
+        .map(run => wantedCheckNames.get(run.name))
+        .filter(provider => !supersededProviders.has(provider)))
+      if (providersWithNewResults.size === 0) continue
+
+      const sameContent = new Set()
+      for (const provider of providersWithNewResults) {
+        if (await hasSameContentAsHead(provider, sha)) {
+          sameContent.add(provider)
+        } else {
+          // Release content moves forward, so anything older than this carries content
+          // that has since been superseded. The theoretical miss - content reverted to an
+          // earlier state - only costs a re-run.
+          supersededProviders.add(provider)
+          log(`Ignoring results for ${provider} from ${sha.substring(0, 7)} and older: its release content differs from head`)
+        }
       }
-      log(`Counting results from ${sha.substring(0, 7)}: identical release content`)
+      if (sameContent.size > 0) {
+        log(`Counting results for ${[...sameContent].sort().join(', ')} from ${sha.substring(0, 7)}: identical release content`)
+      }
+
+      counted = runs.filter(run => sameContent.has(wantedCheckNames.get(run.name)))
+      for (const provider of sameContent) {
+        if (!contentSince.has(provider) || timestamp < contentSince.get(provider)) contentSince.set(provider, timestamp)
+      }
+
+    } else {
+      for (const provider of releases.keys()) contentSince.set(provider, timestamp)
     }
 
-    for (const run of runs) {
+    for (const run of counted) {
       if (wantedCheckNames.has(run.name)) seenSuites.add(run.name)
     }
-    checkRunsBySha.set(sha, runs)
-    validShas.push(sha)
-    if (!contentSince || timestamp < contentSince) contentSince = timestamp
+    if (counted.length > 0 || sha === headSha) {
+      checkRunsBySha.set(sha, counted)
+      validShas.push(sha)
+    }
+
+    if (supersededProviders.size >= releases.size) {
+      log(`The release content of every provider differs from head - stopping after ${scanned} commit(s)`)
+      break
+    }
   }
 
-  log(`Counting results from ${validShas.length} commit(s) holding the current release content`)
+  log(`Counting results from ${validShas.length} commit(s) holding current release content`)
 
   // --- Collect suite results across those commits -------------------------------
   // validShas is ordered newest first, and within one commit the most recently
@@ -378,20 +410,21 @@ const main = async () => {
   // --- Waivers ------------------------------------------------------------------
   // `/waive-suite <provider>/<suite> <reason>` from an org member waives one suite.
   // A waiver is void once the release content changes, same as a test result: only
-  // comments made after the current content first appeared are honoured.
+  // comments made after the provider's current content first appeared are honoured.
   const comments = await paginate(`/issues/${prNumber}/comments`)
 
   const waivers = new Map() // `${providerDir}/${suite}` → { user, reason }
   const waiverPattern = /^\/waive-suite\s+(?:\.\/providers\/)?([a-z-]+)\/([a-z0-9-]+)\s+(.+)$/i
   for (const comment of comments) {
     if (!['OWNER', 'MEMBER', 'COLLABORATOR'].includes(comment.author_association)) continue
-    if (contentSince && new Date(comment.created_at) < new Date(contentSince)) continue
     for (const line of (comment.body || '').split(/\r?\n/)) {
       const match = line.trim().match(waiverPattern)
       if (!match) continue
       const [, rawProvider, suite, reason] = match
       const provider = PROVIDER_ALIASES[rawProvider.toLowerCase()]
       if (!provider) continue
+      const since = contentSince.get(provider)
+      if (since && new Date(comment.created_at) < new Date(since)) continue
       waivers.set(`${provider}/${suite.toLowerCase()}`, {
         user: comment.user.login,
         reason: reason.trim(),
