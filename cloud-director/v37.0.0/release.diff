@@ -122,4 +122,4 @@ spec:                                                              spec:
   - name: os-tooling                                                 - name: os-tooling
     version: 1.39.0                                             |      version: 1.40.0
   date: "2026-11-27T13:19:40Z"                                  |    date: "2026-12-03T11:14:22Z"
-  state: active                                                      state: active
+  state: active                                                 |    state: deprecated

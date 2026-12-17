@@ -86,7 +86,7 @@
     },
     {
       "version": "37.0.0",
-      "isDeprecated": false,
+      "isDeprecated": true,
       "releaseTimestamp": "2026-12-03T11:15:06Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/vsphere/v37.0.0/README.md",
       "isStable": true
