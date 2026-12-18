@@ -24,6 +24,10 @@ jobs:
         with:
           client-id: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # contents: the commits to the release branch are pushed with this token. A push with the
+          # default GITHUB_TOKEN does not start any workflow, and neither do the checks that later
+          # complete on such a commit, so the E2E Coverage check would not be updated.
+          permission-contents: write
           permission-pull-requests: write
           permission-issues: write
       - name: Generate giantswarm-release read token
@@ -70,6 +74,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ steps.get_branch.outputs.result }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Get provider lists
         id: providers
