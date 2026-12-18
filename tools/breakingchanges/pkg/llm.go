@@ -22,7 +22,8 @@ type message struct {
 }
 
 type anthropicResponse struct {
-	Content []contentBlock `json:"content"`
+	Content    []contentBlock `json:"content"`
+	StopReason string         `json:"stop_reason"`
 }
 
 type contentBlock struct {
@@ -39,8 +40,9 @@ func (d *Detector) analyzeWithLLM(ctx context.Context, analysisContext string) (
 // callAnthropicAPI calls the Anthropic API with the given prompt
 func (d *Detector) callAnthropicAPI(ctx context.Context, prompt string) ([]Finding, error) {
 	reqBody := anthropicRequest{
-		Model:     "claude-sonnet-4-5-20250929",
-		MaxTokens: 8192, // Increased to allow longer responses with multiple findings
+		Model: "claude-sonnet-5-5",
+		// The model thinks before it answers, and that counts towards the limit too.
+		MaxTokens: 16000,
 		Messages: []message{
 			{
 				Role:    "user",
@@ -79,11 +81,33 @@ func (d *Detector) callAnthropicAPI(ctx context.Context, prompt string) ([]Findi
 		return nil, err
 	}
 
-	if len(apiResp.Content) == 0 {
-		return nil, fmt.Errorf("empty response from API")
+	text, err := responseText(apiResp)
+	if err != nil {
+		return nil, err
 	}
 
-	return parseFindings(apiResp.Content[0].Text)
+	return parseFindings(text)
+}
+
+// responseText returns the text of a response. The text is not always the first block:
+// a response can start with a thinking block, which has no text.
+func responseText(resp anthropicResponse) (string, error) {
+	if resp.StopReason == "refusal" {
+		return "", fmt.Errorf("the model declined to answer (stop reason %q)", resp.StopReason)
+	}
+
+	var text strings.Builder
+	for _, block := range resp.Content {
+		if block.Type == "text" {
+			text.WriteString(block.Text)
+		}
+	}
+
+	if text.Len() == 0 {
+		return "", fmt.Errorf("no text in the response from the API (stop reason %q)", resp.StopReason)
+	}
+
+	return text.String(), nil
 }
 
 // parseFindings extracts findings from the LLM response
