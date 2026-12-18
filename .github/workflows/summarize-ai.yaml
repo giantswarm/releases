@@ -289,8 +289,8 @@ jobs:
           REQUEST_BODY=$(jq -n \
             --argjson content "$FULL_CONTENT" \
             '{
-              model: "claude-sonnet-4-5-20250929",
-              max_tokens: 1024,
+              model: "claude-sonnet-5-5",
+              max_tokens: 16000,
               messages: [{role: "user", content: $content}]
             }')
 
@@ -300,7 +300,8 @@ jobs:
             -H "anthropic-version: 2023-06-01" \
             -d "$REQUEST_BODY")
 
-          AI_TEXT=$(echo "$RESPONSE" | jq -r '.content[0].text // empty')
+          # The text is not always the first block: a response can start with a thinking block.
+          AI_TEXT=$(echo "$RESPONSE" | jq -r '[.content[]? | select(.type == "text") | .text] | join("")')
 
           if [ -z "$AI_TEXT" ]; then
             echo "AI returned empty response"
