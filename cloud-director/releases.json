@@ -1,20 +1,6 @@
 {
   "releases": [
     {
-      "version": "34.5.0",
-      "isDeprecated": true,
-      "releaseTimestamp": "2026-07-23T07:16:22Z",
-      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v34.5.0/README.md",
-      "isStable": true
-    },
-    {
-      "version": "35.0.1",
-      "isDeprecated": true,
-      "releaseTimestamp": "2026-08-25T13:45:14Z",
-      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/cloud-director/v35.0.1/README.md",
-      "isStable": true
-    },
-    {
       "version": "35.1.1",
       "isDeprecated": false,
       "releaseTimestamp": "2026-09-24T12:08:16Z",
