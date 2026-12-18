@@ -110,13 +110,13 @@ spec:                                                              spec:
     dependsOn:                                                         dependsOn:
     - cilium                                                           - cilium
   - name: node-exporter                                              - name: node-exporter
-    version: 1.21.2                                             |      version: 1.22.0
+    version: 1.21.2                                                    version: 1.21.2
     dependsOn:                                                         dependsOn:
     - kyverno-crds                                                     - kyverno-crds
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
   - name: observability-bundle                                       - name: observability-bundle
-    version: 3.9.0                                              |      version: 3.10.0
+    version: 3.9.0                                                     version: 3.9.0
   - name: observability-policies                                     - name: observability-policies
     version: 0.0.4                                                     version: 0.0.4
     dependsOn:                                                         dependsOn:
@@ -124,7 +124,7 @@ spec:                                                              spec:
   - name: priority-classes                                           - name: priority-classes
     version: 0.3.1                                                     version: 0.3.1
   - name: prometheus-blackbox-exporter                               - name: prometheus-blackbox-exporter
-    version: 0.12.0                                             |      version: 0.13.0
+    version: 0.12.0                                                    version: 0.12.0
     dependsOn:                                                         dependsOn:
     - prometheus-operator-crd                                          - prometheus-operator-crd
     - vertical-pod-autoscaler-crd                                      - vertical-pod-autoscaler-crd
@@ -157,5 +157,5 @@ spec:                                                              spec:
     version: 1.37.3                                             |      version: 1.37.4
   - name: os-tooling                                                 - name: os-tooling
     version: 1.40.0                                             |      version: 1.42.0
-  date: "2026-12-03T11:13:30Z"                                  |    date: "2026-12-18T10:45:12Z"
+  date: "2026-12-03T11:13:30Z"                                  |    date: "2026-12-18T11:17:29Z"
   state: active                                                      state: active
