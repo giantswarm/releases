@@ -11,9 +11,14 @@ import (
 )
 
 type anthropicRequest struct {
-	Model     string    `json:"model"`
-	MaxTokens int       `json:"max_tokens"`
-	Messages  []message `json:"messages"`
+	Model        string       `json:"model"`
+	MaxTokens    int          `json:"max_tokens"`
+	OutputConfig outputConfig `json:"output_config"`
+	Messages     []message    `json:"messages"`
+}
+
+type outputConfig struct {
+	Effort string `json:"effort"`
 }
 
 type message struct {
@@ -40,7 +45,10 @@ func (d *Detector) analyzeWithLLM(ctx context.Context, analysisContext string) (
 // callAnthropicAPI calls the Anthropic API with the given prompt
 func (d *Detector) callAnthropicAPI(ctx context.Context, prompt string) ([]Finding, error) {
 	reqBody := anthropicRequest{
-		Model: "claude-sonnet-5-5",
+		Model: "claude-opus-5-5",
+		// The default effort of this model is medium. Finding what breaks in a changelog is
+		// worth the more thorough setting.
+		OutputConfig: outputConfig{Effort: "high"},
 		// The model thinks before it answers, and that counts towards the limit too.
 		MaxTokens: 16000,
 		Messages: []message{
