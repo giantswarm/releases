@@ -509,7 +509,9 @@ const main = async () => {
         // its own, so a missing result doesn't look like something went wrong.
         const stageNote = suitesRunByStage(provider).includes(suite)
           ? ''
-          : ' - runs automatically at `stage/freeze`'
+          : (stageAdvanceCommand === '/stage active'
+              ? ' - `stage/development` does not run it, `/stage active` needs it'
+              : ' - runs automatically at `stage/freeze`')
         lines.push(`| ${suite} | ⬜ not run${stageNote} |`)
       }
     }
@@ -540,13 +542,12 @@ const main = async () => {
 
     const stageDescription = stageLabel ? `\`stage/${stageLabel}\`` : 'this PR (no stage label)'
 
-    // Stages advance one step at a time, so spell out the command that applies now
-    // and mention the step after it when freeze is still two transitions away.
-    const stageAdvanceInstruction = stageAdvanceCommand
-      ? (stageAdvanceCommand === '/stage active'
-          ? `Advance the stage with \`/stage active\` when the release is ready for team review, then \`/stage freeze\` - stages move one step at a time.`
-          : `Advance the stage with \`/stage freeze\` when the release is ready.`)
-      : ''
+    // The suites the stage does not run: at development `/stage active` already
+    // needs them (it starts the missing ones and has to be repeated once they
+    // passed), at active they start with `/stage freeze`.
+    const notRunByStageExplanation = stageAdvanceCommand === '/stage active'
+      ? `not run by ${stageDescription}, but \`/stage active\` requires them too: it starts the ones that have not run yet, and has to be repeated once they have passed.`
+      : `not run by ${stageDescription} and only start automatically once the PR reaches \`stage/freeze\`. Advance the stage with \`/stage freeze\` when the release is ready.`
 
     lines.push('---', '', '#### Run the outstanding suites', '')
 
@@ -564,7 +565,7 @@ const main = async () => {
       )
       if (notRunByStage.length > 0) {
         lines.push(
-          `The remaining ${notRunByStage.length} suite(s) are not run by ${stageDescription} and only start automatically once the PR reaches \`stage/freeze\`. ${stageAdvanceInstruction} Or run them now without changing the stage:`,
+          `The remaining ${notRunByStage.length} suite(s) are ${notRunByStageExplanation} Or run them now without changing the stage:`,
           '',
           '```',
           `/run releases-test-suites TARGET_SUITES=${notRunByStage.map(entry => entry.path).join(',')}`,
@@ -581,7 +582,7 @@ const main = async () => {
       )
       if (notRunByStage.length > 0 && stageLabel && stageLabel !== 'freeze') {
         lines.push(
-          `Note that ${notRunByStage.length} of these are not run by ${stageDescription}, so a plain \`/run releases-test-suites\` will not cover them until the PR reaches \`stage/freeze\`. ${stageAdvanceInstruction}`,
+          `Note that ${notRunByStage.length} of these are ${notRunByStageExplanation}`,
           '',
         )
       }
@@ -606,7 +607,15 @@ const main = async () => {
 
   // Put the stage in the title so it is readable from the checks list without
   // expanding anything - it is the main reason suites are missing.
-  const stageSuffix = stageLabel ? ` · stage/${stageLabel}` : ''
+  // When the stage is why suites are missing, say so: a plain
+  // `/run releases-test-suites` that passes completely still leaves them open.
+  const notRunByStageCount = outstanding
+    .filter(entry => entry.state === 'not_run' && !suitesRunByStage(entry.provider).includes(entry.suite)).length
+  const stageSuffix = !stageLabel
+    ? ''
+    : (notRunByStageCount > 0
+        ? ` · stage/${stageLabel} does not run ${notRunByStageCount}`
+        : ` · stage/${stageLabel}`)
   const title = complete
     ? `All ${expectedCount} expected suites covered${stageSuffix}`
     : `${coveredCount}/${expectedCount} expected suites covered${stageSuffix}`

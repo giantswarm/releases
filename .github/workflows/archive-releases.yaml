@@ -330,12 +330,25 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GRAFANA_API_KEY: ${{ secrets.GRAFANA_API_KEY }}
 
+      # A pull request opened with the default GITHUB_TOKEN does not start its workflows
+      # until someone approves them, so it is opened as the release bot instead.
+      - name: Generate giantswarm-release token
+        if: steps.archive_script.outputs.has_archived_releases == 'true'
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
       - name: Create Pull Request
         if: steps.archive_script.outputs.has_archived_releases == 'true'
         id: create-pr
         uses: peter-evans/create-pull-request@d32e88dac789dcc7906e7d26f69f24116fa9c97d
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           commit-message: "CAPI: Archive deprecated releases"
           title: "CAPI: Archive deprecated releases"
           body: |
