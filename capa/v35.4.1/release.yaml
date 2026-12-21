@@ -136,7 +136,7 @@ spec:
     - kyverno-crds
     - prometheus-operator-crd
   - name: observability-bundle
-    version: 3.5.1
+    version: 3.5.0
   - name: observability-policies
     version: 0.0.4
     dependsOn:
@@ -177,5 +177,5 @@ spec:
     version: 1.35.9
   - name: os-tooling
     version: 1.36.0
-  date: "2026-12-17T18:05:03Z"
+  date: "2026-12-21T09:11:12Z"
   state: active
