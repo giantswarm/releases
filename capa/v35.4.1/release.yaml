@@ -168,7 +168,7 @@ spec:
   components:
   - name: cluster-aws
     catalog: cluster
-    version: 10.6.1
+    version: 10.6.0
   - name: containerd
     version: 2.3.2
   - name: flatcar
@@ -177,5 +177,5 @@ spec:
     version: 1.35.9
   - name: os-tooling
     version: 1.36.0
-  date: "2026-12-23T14:17:47Z"
+  date: "2026-12-17T18:05:03Z"
   state: active
