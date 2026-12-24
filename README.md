@@ -31,6 +31,7 @@ to all Giant Swarm installations.
 
 - v35
   - v35.4
+    - [v35.4.1](https://github.com/giantswarm/releases/tree/master/capa/v35.4.1)
     - [v35.4.0](https://github.com/giantswarm/releases/tree/master/capa/v35.4.0)
   - v35.3
     - [v35.3.0](https://github.com/giantswarm/releases/tree/master/capa/v35.3.0)
