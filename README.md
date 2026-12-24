@@ -572,10 +572,10 @@ to all Giant Swarm installations.
   - v35.3
     - [v35.3.0](https://github.com/giantswarm/releases/tree/master/cloud-director/v35.3.0)
   - v35.2
-    - [v35.2.1](https://github.com/giantswarm/releases/tree/master/cloud-director/v35.2.1)
-    - [v35.2.0](https://github.com/giantswarm/releases/tree/master/cloud-director/v35.2.0)
+    - [v35.2.1](https://github.com/giantswarm/releases/tree/master/cloud-director/archived/v35.2.1)
+    - [v35.2.0](https://github.com/giantswarm/releases/tree/master/cloud-director/archived/v35.2.0)
   - v35.1
-    - [v35.1.1](https://github.com/giantswarm/releases/tree/master/cloud-director/v35.1.1)
+    - [v35.1.1](https://github.com/giantswarm/releases/tree/master/cloud-director/archived/v35.1.1)
   - v35.0
     - [v35.0.1](https://github.com/giantswarm/releases/tree/master/cloud-director/archived/v35.0.1)
     - [v35.0.0](https://github.com/giantswarm/releases/tree/master/cloud-director/archived/v35.0.0)
