@@ -117,4 +117,4 @@ spec:
   - name: os-tooling
     version: 1.34.0
   date: "2026-09-24T12:08:16Z"
-  state: active
+  state: deprecated
