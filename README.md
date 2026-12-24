@@ -658,6 +658,8 @@ to all Giant Swarm installations.
 ## EKS
 
 - v37
+  - v37.2
+    - [v37.2.0](https://github.com/giantswarm/releases/tree/master/eks/v37.2.0)
   - v37.1
     - [v37.1.0](https://github.com/giantswarm/releases/tree/master/eks/v37.1.0)
   - v37.0
