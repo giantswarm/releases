@@ -177,5 +177,5 @@ spec:                                                              spec:
     version: 1.35.9                                                    version: 1.35.9
   - name: os-tooling                                                 - name: os-tooling
     version: 1.36.0                                                    version: 1.36.0
-  date: "2026-10-28T12:52:26Z"                                  |    date: "2026-12-17T18:05:03Z"
+  date: "2026-10-28T12:52:26Z"                                  |    date: "2026-12-29T13:08:12Z"
   state: active                                                      state: active
