@@ -95,7 +95,7 @@ Marks a single suite as covered when it genuinely cannot pass — for example be
 | 🚧 in progress | Suites are still missing or running — blocks merge without marking the PR as broken |
 | ❌ failure | An expected suite failed |
 
-Per-suite rows are reported as `✅ passed`, `⚠️ waived`, `❌ <conclusion>`, `🚧 in progress` or `⬜ not run`. Suites the current stage does not run are marked `runs automatically at stage/freeze`, so a missing result is not mistaken for a problem.
+Per-suite rows are reported as `✅ passed`, `⚠️ waived`, `❌ <conclusion>`, `🚧 in progress` or `⬜ not run`. Suites the current stage does not run are marked as such, so a missing result is not mistaken for a problem: at `stage/development` with `` `stage/development` does not run it, `/stage active` needs it `` (a blocked `/stage active` starts them and has to be repeated once they passed), at `stage/active` with `runs automatically at stage/freeze`. The title then also counts them, e.g. `3/4 expected suites covered · stage/development does not run 1`.
 
 ## Enforcement
 

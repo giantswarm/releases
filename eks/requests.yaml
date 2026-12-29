@@ -33,3 +33,7 @@ releases:
   requests:
   - name: cert-manager-crossplane-resources
     version: ">= 0.1.0"
+- name: ">= 37.2.0"
+  requests:
+  - name: cilium-extensions
+    version: ">= 0.2.0"
