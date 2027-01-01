@@ -11,6 +11,10 @@ to all Giant Swarm installations.
 
 ## AWS
 
+- v38
+  - v38.0
+    - [v38.0.0](https://github.com/giantswarm/releases/tree/master/capa/v38.0.0)
+
 - v37
   - v37.1
     - [v37.1.0](https://github.com/giantswarm/releases/tree/master/capa/v37.1.0)
@@ -218,6 +222,10 @@ to all Giant Swarm installations.
     - [v25.0.0](https://github.com/giantswarm/releases/tree/master/capa/archived/v25.0.0)
 
 ## Azure
+
+- v38
+  - v38.0
+    - [v38.0.0](https://github.com/giantswarm/releases/tree/master/azure/v38.0.0)
 
 - v37
   - v37.1
@@ -450,6 +458,10 @@ to all Giant Swarm installations.
 
 ## vSphere
 
+- v38
+  - v38.0
+    - [v38.0.0](https://github.com/giantswarm/releases/tree/master/vsphere/v38.0.0)
+
 - v37
   - v37.1
     - [v37.1.0](https://github.com/giantswarm/releases/tree/master/vsphere/v37.1.0)
@@ -549,6 +561,10 @@ to all Giant Swarm installations.
     - [v27.0.0](https://github.com/giantswarm/releases/tree/master/vsphere/archived/v27.0.0)
 
 ## VMware Cloud Director
+
+- v38
+  - v38.0
+    - [v38.0.0](https://github.com/giantswarm/releases/tree/master/cloud-director/v38.0.0)
 
 - v37
   - v37.1

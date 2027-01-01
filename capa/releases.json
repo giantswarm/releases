@@ -83,6 +83,13 @@
       "releaseTimestamp": "2026-12-15T12:30:04Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/capa/v37.1.0/README.md",
       "isStable": true
+    },
+    {
+      "version": "38.0.0",
+      "isDeprecated": false,
+      "releaseTimestamp": "2027-01-01T06:20:35Z",
+      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/capa/v38.0.0/README.md",
+      "isStable": true
     }
   ],
   "sourceUrl": "https://github.com/giantswarm/releases",
