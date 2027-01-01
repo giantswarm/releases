@@ -62,6 +62,13 @@
       "releaseTimestamp": "2026-12-18T11:17:29Z",
       "changelogUrl": "https://github.com/giantswarm/releases/blob/master/azure/v37.1.0/README.md",
       "isStable": true
+    },
+    {
+      "version": "38.0.0",
+      "isDeprecated": false,
+      "releaseTimestamp": "2027-01-01T06:20:54Z",
+      "changelogUrl": "https://github.com/giantswarm/releases/blob/master/azure/v38.0.0/README.md",
+      "isStable": true
     }
   ],
   "sourceUrl": "https://github.com/giantswarm/releases",
